@@ -1,198 +1,155 @@
+#tournament of nepal
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Fire Tournament Registration</title>
+<title>Free Fire Tournament</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#101010;
+  color:white;
 }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101010;
-  color: white;
+header{
+  text-align:center;
+  padding:25px 12px;
+  background:linear-gradient(135deg,#ff6a00,#b52b00);
 }
 
-header {
-  text-align: center;
-  padding: 25px 12px;
-  background: linear-gradient(135deg, #ff6a00, #b52b00);
+header h1{margin:0;font-size:27px}
+
+.container{
+  width:95%;
+  max-width:1000px;
+  margin:25px auto;
 }
 
-header h1 {
-  margin: 0;
-  font-size: 27px;
+.card{
+  background:#1d1d1d;
+  padding:22px;
+  margin-bottom:20px;
+  border-radius:12px;
+  border:1px solid #383838;
 }
 
-header p {
-  margin: 8px 0 0;
+h2{color:#ff7518}
+
+label{
+  display:block;
+  margin:13px 0 6px;
+  font-weight:bold;
 }
 
-.container {
-  width: 95%;
-  max-width: 900px;
-  margin: 25px auto;
+input,select{
+  width:100%;
+  padding:12px;
+  border-radius:7px;
+  border:1px solid #555;
+  background:#292929;
+  color:white;
+  font-size:15px;
 }
 
-.card {
-  background: #1d1d1d;
-  padding: 22px;
-  margin-bottom: 20px;
-  border-radius: 12px;
-  border: 1px solid #383838;
+.player{
+  padding:15px;
+  margin:15px 0;
+  border:1px solid #444;
+  border-radius:9px;
+  background:#252525;
 }
 
-h2 {
-  color: #ff7518;
-  margin-top: 0;
+.player h3{color:#ff9a42}
+
+button{
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:7px;
+  background:#ff6a00;
+  color:white;
+  font-weight:bold;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:15px;
 }
 
-label {
-  display: block;
-  margin: 13px 0 6px;
-  font-weight: bold;
+button:disabled{opacity:.6}
+
+.secondary{background:#555}
+.danger{background:#b3261e}
+
+.message{
+  padding:12px;
+  margin-top:12px;
+  border-radius:7px;
+  display:none;
+  overflow-wrap:anywhere;
 }
 
-input, select {
-  width: 100%;
-  padding: 12px;
-  border-radius: 7px;
-  border: 1px solid #555;
-  background: #292929;
-  color: white;
-  font-size: 15px;
+.success{background:#14532d}
+.error{background:#7f1d1d}
+
+#adminPanel{display:none}
+
+/* REGISTERED TEAMS BLUE AND YELLOW TABLE */
+
+.table-wrap{
+  width:100%;
+  overflow-x:auto;
+  border-radius:10px;
 }
 
-input:focus, select:focus {
-  outline: 2px solid #ff7518;
+#teamTableDisplay{
+  width:100%;
+  min-width:750px;
+  border-collapse:collapse;
+  background:#064b91;
 }
 
-.player {
-  padding: 15px;
-  margin: 15px 0;
-  border: 1px solid #444;
-  border-radius: 9px;
-  background: #252525;
+#teamTableDisplay th{
+  background:#002b5c;
+  color:#ffeb3b;
+  border:1px solid #4c9aff;
+  padding:13px;
+  text-align:left;
 }
 
-.player h3 {
-  color: #ff9a42;
-  margin: 0 0 10px;
+#teamTableDisplay td{
+  background:#07509b;
+  color:#ffeb3b;
+  border:1px solid #4c9aff;
+  padding:12px;
+  white-space:pre-line;
+  vertical-align:top;
 }
 
-button {
-  width: 100%;
-  padding: 13px;
-  border: 0;
-  border-radius: 7px;
-  background: #ff6a00;
-  color: white;
-  font-weight: bold;
-  font-size: 16px;
-  cursor: pointer;
-  margin-top: 15px;
+#teamTableDisplay tr:hover td{
+  background:#0b65b8;
 }
 
-button:hover {
-  background: #e65c00;
+#teamTableDisplay button{
+  width:auto;
+  min-width:75px;
+  margin:0;
+  background:#c62828;
 }
 
-button:disabled {
-  opacity: .6;
-  cursor: not-allowed;
+footer{
+  text-align:center;
+  color:#aaa;
+  padding:20px;
 }
 
-.secondary {
-  background: #555;
-}
-
-.danger {
-  background: #b3261e;
-}
-
-.message {
-  padding: 12px;
-  margin-top: 12px;
-  border-radius: 7px;
-  display: none;
-  overflow-wrap: anywhere;
-}
-
-.success {
-  background: #14532d;
-}
-
-.error {
-  background: #7f1d1d;
-}
-
-#adminPanel {
-  display: none;
-}
-
-/* BLUE TABLE + YELLOW TEXT */
-
-.table-wrap {
-  overflow-x: auto;
-  border-radius: 9px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 750px;
-  background: #063b78;
-}
-
-th, td {
-  padding: 12px;
-  border: 1px solid #4c9aff;
-  text-align: left;
-  font-size: 14px;
-  color: #ffeb3b;
-  white-space: pre-line;
-}
-
-th {
-  background: #002b5c;
-  color: #ffeb3b;
-  font-weight: bold;
-}
-
-td {
-  background: #07509b;
-  color: #ffeb3b;
-}
-
-tr:hover td {
-  background: #0b65b8;
-}
-
-td button {
-  min-width: 75px;
-  margin: 0;
-  color: white;
-}
-
-footer {
-  text-align: center;
-  color: #aaa;
-  padding: 20px;
-}
-
-@media(max-width:600px) {
-  .card {
-    padding: 15px;
-  }
-
-  header h1 {
-    font-size: 22px;
-  }
+@media(max-width:600px){
+  .card{padding:15px}
+  header h1{font-size:22px}
 }
 </style>
 </head>
@@ -206,160 +163,128 @@ footer {
 
 <div class="container">
 
-  <!-- REGISTRATION -->
+<section class="card">
+<h2>📝 Team Registration</h2>
 
-  <section class="card">
-    <h2>📝 Team Registration</h2>
+<form id="registrationForm">
 
-    <form id="registrationForm">
+<label>Team Name</label>
+<input id="teamName" required>
 
-      <label>Team Name</label>
-      <input id="teamName" type="text" required
-        placeholder="Enter Team Name">
+<div id="players"></div>
 
-      <div id="players"></div>
+<label>Place / Address</label>
+<input id="place" required>
 
-      <label>Place / Address</label>
-      <input id="place" type="text" required
-        placeholder="Enter your place">
+<label>Country</label>
+<select id="country" required>
+<option value="">Select Country</option>
+<option>Nepal</option>
+<option>Bangladesh</option>
+<option>India</option>
+</select>
 
-      <label>Country</label>
-      <select id="country" required>
-        <option value="">Select Country</option>
-        <option value="Nepal">Nepal</option>
-        <option value="Bangladesh">Bangladesh</option>
-        <option value="India">India</option>
-      </select>
+<label>Team Gmail</label>
+<input id="gmail" type="email"
+pattern="[a-zA-Z0-9._%+-]+@gmail\.com$"
+required placeholder="example@gmail.com">
 
-      <label>Team Gmail</label>
-      <input id="gmail" type="email" required
-        pattern="[a-zA-Z0-9._%+-]+@gmail\.com$"
-        placeholder="example@gmail.com">
+<label>Payment Method</label>
+<select id="payment" required>
+<option value="">Select Payment Method</option>
+<option>eSewa</option>
+<option>Khalti</option>
+<option>Banking</option>
+<option>IME Pay</option>
+</select>
 
-      <label>Payment Method</label>
-      <select id="payment" required>
-        <option value="">Select Payment Method</option>
-        <option value="eSewa">eSewa</option>
-        <option value="Khalti">Khalti</option>
-        <option value="Banking">Banking</option>
-        <option value="IME Pay">IME Pay</option>
-      </select>
+<button id="registerBtn" type="submit">
+REGISTER TEAM
+</button>
 
-      <button id="registerBtn" type="submit">
-        REGISTER TEAM
-      </button>
+<div id="formMessage" class="message"></div>
 
-      <div id="formMessage" class="message"></div>
-
-    </form>
-  </section>
+</form>
+</section>
 
 
-  <!-- ADMIN LOGIN -->
+<section class="card" id="loginCard">
+<h2>🔐 Admin Login</h2>
 
-  <section class="card" id="loginCard">
-    <h2>🔐 Admin Login</h2>
+<form id="adminLoginForm">
 
-    <form id="adminLoginForm">
+<label>Admin Gmail</label>
+<input id="adminEmail" type="email" required>
 
-      <label>Admin Gmail</label>
-      <input id="adminEmail" type="email" required
-        placeholder="Enter Admin Gmail">
+<label>Admin Password</label>
+<input id="adminPassword" type="password" required>
 
-      <label>Admin Password</label>
-      <input id="adminPassword" type="password" required
-        placeholder="Enter Admin Password">
+<button id="loginBtn" type="submit">
+ADMIN LOGIN
+</button>
 
-      <button id="loginBtn" type="submit">
-        ADMIN LOGIN
-      </button>
+<div id="loginMessage" class="message"></div>
 
-      <div id="loginMessage" class="message"></div>
-
-    </form>
-  </section>
+</form>
+</section>
 
 
-  <!-- ADMIN DASHBOARD -->
+<section class="card" id="adminPanel">
 
-  <section class="card" id="adminPanel">
+<h2>👑 Admin Dashboard</h2>
 
-    <h2>👑 Admin Dashboard</h2>
+<p>Total Registered Teams:
+<strong id="totalTeams">0</strong></p>
 
-    <p>
-      Total Registered Teams:
-      <strong id="totalTeams">0</strong>
-    </p>
+<button id="logoutBtn" class="secondary" type="button">
+LOGOUT
+</button>
 
-    <button id="logoutBtn" class="secondary" type="button">
-      LOGOUT
-    </button>
+<h2>Registered Teams</h2>
 
-    <h2 style="margin-top:25px">
-      Registered Teams
-    </h2>
+<div class="table-wrap">
+<table id="teamTableDisplay">
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Team Name</th>
-            <th>Players</th>
-            <th>Place</th>
-            <th>Country</th>
-            <th>Gmail</th>
-            <th>Payment</th>
-            <th>Action</th>
-          </tr>
-        </thead>
+<thead>
+<tr>
+<th>Team Name</th>
+<th>Players</th>
+<th>Place</th>
+<th>Country</th>
+<th>Gmail</th>
+<th>Payment</th>
+<th>Action</th>
+</tr>
+</thead>
 
-        <tbody id="teamTable">
-          <tr>
-            <td colspan="7">No teams loaded.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+<tbody id="teamTable">
+<tr><td colspan="7">No teams loaded.</td></tr>
+</tbody>
 
-  </section>
-
+</table>
 </div>
 
-<footer>
-  Free Fire Tournament Registration
-</footer>
+</section>
+</div>
+
+<footer>Free Fire Tournament Registration</footer>
 
 
 <script type="module">
 
-/* FIREBASE IMPORTS */
-
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
 import {
-  getFirestore,
-  collection,
-  addDoc,
-  onSnapshot,
-  query,
-  orderBy,
-  deleteDoc,
-  doc,
-  serverTimestamp
-} from
-"https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+getFirestore,collection,addDoc,onSnapshot,
+query,orderBy,deleteDoc,doc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 import {
-  getAuth,
-  signInWithEmailAndPassword,
-  onAuthStateChanged,
-  signOut
-} from
-"https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+getAuth,signInWithEmailAndPassword,
+onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
-
-/* YOUR FIREBASE CONFIG */
 
 const firebaseConfig = {
   apiKey: "AIzaSyCrfwA64GTcWDLs_5SkLy7f-7XZ1R2G5Tg",
@@ -372,159 +297,105 @@ const firebaseConfig = {
   measurementId: "G-G0E23D7PSD"
 };
 
-
-/* CONNECT FIREBASE */
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const auth = getAuth(app);
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+const auth=getAuth(app);
 
 
-/* MESSAGE FUNCTION */
-
-function showMessage(id, message, success) {
-  const element = document.getElementById(id);
-
-  element.textContent = message;
-  element.className =
-    "message " + (success ? "success" : "error");
-
-  element.style.display = "block";
+function showMessage(id,message,success){
+const el=document.getElementById(id);
+el.textContent=message;
+el.className="message "+(success?"success":"error");
+el.style.display="block";
 }
 
 
-/* CREATE FOUR PLAYER FORMS */
+/* FOUR PLAYERS */
 
-const playersDiv = document.getElementById("players");
+const playersDiv=document.getElementById("players");
 
-for (let i = 1; i <= 4; i++) {
+for(let i=1;i<=4;i++){
 
-  const player = document.createElement("div");
-  player.className = "player";
+const div=document.createElement("div");
+div.className="player";
 
-  player.innerHTML = `
-    <h3>Player ${i}</h3>
+div.innerHTML=`
+<h3>Player ${i}</h3>
 
-    <label>Player Name</label>
-    <input type="text" id="playerName${i}" required
-      placeholder="Player ${i} Name">
+<label>Player Name</label>
+<input id="playerName${i}" required>
 
-    <label>Game Name</label>
-    <input type="text" id="gameName${i}" required
-      placeholder="Free Fire Game Name">
+<label>Game Name</label>
+<input id="gameName${i}" required>
 
-    <label>Free Fire UID</label>
-    <input type="text" id="uid${i}" required
-      inputmode="numeric" placeholder="Free Fire UID">
+<label>Free Fire UID</label>
+<input id="uid${i}" required>
 
-    <label>Phone Number (10 digits)</label>
-    <input type="tel" id="phone${i}" required
-      pattern="[0-9]{10}" maxlength="10"
-      inputmode="numeric" placeholder="10 digit phone number">
-  `;
+<label>Phone Number (10 digits)</label>
+<input id="phone${i}" type="tel"
+pattern="[0-9]{10}" maxlength="10"
+inputmode="numeric" required>
+`;
 
-  playersDiv.appendChild(player);
+playersDiv.appendChild(div);
 }
 
 
-/* TEAM REGISTRATION */
+/* REGISTRATION */
 
 document.getElementById("registrationForm")
-.addEventListener("submit", async (event) => {
+.addEventListener("submit",async(e)=>{
 
-  event.preventDefault();
+e.preventDefault();
 
-  const btn = document.getElementById("registerBtn");
+const btn=document.getElementById("registerBtn");
+btn.disabled=true;
+btn.textContent="REGISTERING...";
 
-  btn.disabled = true;
-  btn.textContent = "REGISTERING...";
+try{
 
-  try {
+const players=[];
 
-    const teamName =
-      document.getElementById("teamName").value.trim();
+for(let i=1;i<=4;i++){
 
-    const place =
-      document.getElementById("place").value.trim();
+const name=document.getElementById(`playerName${i}`).value.trim();
+const gameName=document.getElementById(`gameName${i}`).value.trim();
+const uid=document.getElementById(`uid${i}`).value.trim();
+const phone=document.getElementById(`phone${i}`).value.trim();
 
-    const country =
-      document.getElementById("country").value;
+if(!name||!gameName||!uid||!/^[0-9]{10}$/.test(phone)){
+throw new Error("Player "+i+": Please check all details and phone number.");
+}
 
-    const gmail =
-      document.getElementById("gmail").value.trim();
+players.push({name,gameName,uid,phone});
+}
 
-    const payment =
-      document.getElementById("payment").value;
+const data={
+teamName:document.getElementById("teamName").value.trim(),
+players,
+place:document.getElementById("place").value.trim(),
+country:document.getElementById("country").value,
+gmail:document.getElementById("gmail").value.trim(),
+payment:document.getElementById("payment").value,
+createdAt:serverTimestamp()
+};
 
-    const players = [];
+await addDoc(collection(db,"teams"),data);
 
-    for (let i = 1; i <= 4; i++) {
+showMessage("formMessage","Registration successful!",true);
+document.getElementById("registrationForm").reset();
 
-      const name =
-        document.getElementById(`playerName${i}`).value.trim();
+}catch(error){
 
-      const gameName =
-        document.getElementById(`gameName${i}`).value.trim();
+console.error(error);
+showMessage("formMessage",error.code?error.code+": "+error.message:error.message,false);
 
-      const uid =
-        document.getElementById(`uid${i}`).value.trim();
+}finally{
 
-      const phone =
-        document.getElementById(`phone${i}`).value.trim();
+btn.disabled=false;
+btn.textContent="REGISTER TEAM";
 
-      if (!name || !gameName || !uid ||
-          !/^[0-9]{10}$/.test(phone)) {
-
-        throw new Error(
-          `Player ${i}: Fill all details and enter a valid 10 digit phone number.`
-        );
-      }
-
-      players.push({
-        name,
-        gameName,
-        uid,
-        phone
-      });
-
-    }
-
-    await addDoc(collection(db, "teams"), {
-      teamName,
-      players,
-      place,
-      country,
-      gmail,
-      payment,
-      createdAt: serverTimestamp()
-    });
-
-    showMessage(
-      "formMessage",
-      "Registration successful! Your team has been registered.",
-      true
-    );
-
-    document.getElementById("registrationForm").reset();
-
-  } catch (error) {
-
-    console.error("Registration error:", error);
-
-    showMessage(
-      "formMessage",
-      error.code
-        ? error.code + ": " + error.message
-        : error.message,
-      false
-    );
-
-  } finally {
-
-    btn.disabled = false;
-    btn.textContent = "REGISTER TEAM";
-
-  }
+}
 
 });
 
@@ -532,259 +403,158 @@ document.getElementById("registrationForm")
 /* ADMIN LOGIN */
 
 document.getElementById("adminLoginForm")
-.addEventListener("submit", async (event) => {
+.addEventListener("submit",async(e)=>{
 
-  event.preventDefault();
+e.preventDefault();
 
-  const email =
-    document.getElementById("adminEmail").value.trim();
+const btn=document.getElementById("loginBtn");
+btn.disabled=true;
+btn.textContent="LOGGING IN...";
 
-  const password =
-    document.getElementById("adminPassword").value;
+try{
 
-  const btn = document.getElementById("loginBtn");
+await signInWithEmailAndPassword(
+auth,
+document.getElementById("adminEmail").value.trim(),
+document.getElementById("adminPassword").value
+);
 
-  btn.disabled = true;
-  btn.textContent = "LOGGING IN...";
+showMessage("loginMessage","Login successful!",true);
 
-  try {
+}catch(error){
 
-    await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
+console.error(error);
+showMessage("loginMessage",error.code+": "+error.message,false);
 
-    showMessage(
-      "loginMessage",
-      "Login successful! Welcome Admin.",
-      true
-    );
+}finally{
 
-  } catch (error) {
+btn.disabled=false;
+btn.textContent="ADMIN LOGIN";
 
-    console.error(
-      "Firebase Login Error:",
-      error.code,
-      error.message
-    );
-
-    let message = "Login failed.";
-
-    switch (error.code) {
-
-      case "auth/invalid-credential":
-        message = "Gmail or Password मिलेन। Firebase Users मा जाँच गर्नुहोस्।";
-        break;
-
-      case "auth/user-not-found":
-        message = "यो Gmail Firebase Authentication मा छैन।";
-        break;
-
-      case "auth/wrong-password":
-        message = "Password गलत छ।";
-        break;
-
-      case "auth/invalid-email":
-        message = "Gmail ठेगाना गलत छ।";
-        break;
-
-      case "auth/operation-not-allowed":
-        message = "Firebase मा Email/Password Enable गर्नुहोस्।";
-        break;
-
-      case "auth/too-many-requests":
-        message = "धेरै पटक प्रयास भयो। केही समयपछि फेरि प्रयास गर्नुहोस्।";
-        break;
-
-      case "auth/network-request-failed":
-        message = "Internet connection जाँच गर्नुहोस्।";
-        break;
-
-      default:
-        message = error.code + ": " + error.message;
-    }
-
-    showMessage("loginMessage", message, false);
-
-  } finally {
-
-    btn.disabled = false;
-    btn.textContent = "ADMIN LOGIN";
-
-  }
+}
 
 });
 
 
-/* ADMIN DASHBOARD */
+/* ADMIN TEAM RECORDS */
 
-let unsubscribeTeams = null;
+let unsubscribeTeams=null;
 
-function loadTeams() {
+function loadTeams(){
 
-  if (unsubscribeTeams) {
-    unsubscribeTeams();
-  }
+if(unsubscribeTeams)unsubscribeTeams();
 
-  const teamsQuery = query(
-    collection(db, "teams"),
-    orderBy("createdAt", "desc")
-  );
+const q=query(
+collection(db,"teams"),
+orderBy("createdAt","desc")
+);
 
-  unsubscribeTeams = onSnapshot(
-    teamsQuery,
+unsubscribeTeams=onSnapshot(q,(snapshot)=>{
 
-    (snapshot) => {
+document.getElementById("totalTeams").textContent=snapshot.size;
 
-      document.getElementById("totalTeams").textContent =
-        snapshot.size;
+const table=document.getElementById("teamTable");
+table.innerHTML="";
 
-      const table = document.getElementById("teamTable");
+if(snapshot.empty){
+table.innerHTML='<tr><td colspan="7">No teams registered yet.</td></tr>';
+return;
+}
 
-      table.innerHTML = "";
+snapshot.forEach((teamDoc)=>{
 
-      if (snapshot.empty) {
+const team=teamDoc.data();
+const row=document.createElement("tr");
 
-        table.innerHTML =
-          '<tr><td colspan="7">No teams registered yet.</td></tr>';
+function cell(value){
+const td=document.createElement("td");
+td.textContent=value||"";
+return td;
+}
 
-        return;
-      }
+const teamCell=cell(team.teamName);
 
-      snapshot.forEach((teamDoc) => {
+const playersCell=cell((team.players||[]).map((p,i)=>
+`${i+1}. ${p.name} | ${p.gameName} | UID: ${p.uid} | Phone: ${p.phone}`
+).join("\n"));
 
-        const team = teamDoc.data();
-        const row = document.createElement("tr");
+const placeCell=cell(team.place);
+const countryCell=cell(team.country);
+const gmailCell=cell(team.gmail);
+const paymentCell=cell(team.payment);
 
-        const teamCell = document.createElement("td");
-        teamCell.textContent = team.teamName || "";
+const actionCell=document.createElement("td");
+const del=document.createElement("button");
 
-        const playersCell = document.createElement("td");
+del.textContent="DELETE";
 
-        playersCell.textContent = (team.players || [])
-          .map((p, index) =>
-            `${index + 1}. ${p.name || ""} | ${p.gameName || ""} | UID: ${p.uid || ""} | Phone: ${p.phone || ""}`
-          )
-          .join("\n");
+del.onclick=async()=>{
 
-        const placeCell = document.createElement("td");
-        placeCell.textContent = team.place || "";
+if(!confirm("Delete this team?"))return;
 
-        const countryCell = document.createElement("td");
-        countryCell.textContent = team.country || "";
+try{
+await deleteDoc(doc(db,"teams",teamDoc.id));
+}catch(error){
+alert("Delete failed: "+error.message);
+}
 
-        const gmailCell = document.createElement("td");
-        gmailCell.textContent = team.gmail || "";
+};
 
-        const paymentCell = document.createElement("td");
-        paymentCell.textContent = team.payment || "";
+actionCell.appendChild(del);
 
-        const actionCell = document.createElement("td");
+row.append(
+teamCell,playersCell,placeCell,
+countryCell,gmailCell,paymentCell,actionCell
+);
 
-        const deleteButton = document.createElement("button");
+table.appendChild(row);
 
-        deleteButton.textContent = "DELETE";
-        deleteButton.className = "danger";
-        deleteButton.style.margin = "0";
+});
 
-        deleteButton.addEventListener("click", async () => {
+},(error)=>{
 
-          if (!confirm("Are you sure you want to delete this team?")) {
-            return;
-          }
+console.error(error);
+document.getElementById("teamTable").innerHTML=
+`<tr><td colspan="7">Database error: ${error.message}</td></tr>`;
 
-          try {
-
-            await deleteDoc(
-              doc(db, "teams", teamDoc.id)
-            );
-
-          } catch (error) {
-
-            alert("Delete failed: " + error.message);
-
-          }
-
-        });
-
-        actionCell.appendChild(deleteButton);
-
-        row.append(
-          teamCell,
-          playersCell,
-          placeCell,
-          countryCell,
-          gmailCell,
-          paymentCell,
-          actionCell
-        );
-
-        table.appendChild(row);
-
-      });
-
-    },
-
-    (error) => {
-
-      console.error("Firestore error:", error);
-
-      document.getElementById("teamTable").innerHTML =
-        `<tr><td colspan="7">${error.code || error.message}</td></tr>`;
-
-    }
-  );
+});
 
 }
 
 
 /* LOGIN STATUS */
 
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth,(user)=>{
 
-  const adminPanel =
-    document.getElementById("adminPanel");
+const panel=document.getElementById("adminPanel");
+const login=document.getElementById("loginCard");
 
-  const loginCard =
-    document.getElementById("loginCard");
+if(user){
 
-  if (user) {
+login.style.display="none";
+panel.style.display="block";
+loadTeams();
 
-    loginCard.style.display = "none";
-    adminPanel.style.display = "block";
+}else{
 
-    loadTeams();
+login.style.display="block";
+panel.style.display="none";
 
-  } else {
+if(unsubscribeTeams){
+unsubscribeTeams();
+unsubscribeTeams=null;
+}
 
-    loginCard.style.display = "block";
-    adminPanel.style.display = "none";
-
-    if (unsubscribeTeams) {
-      unsubscribeTeams();
-      unsubscribeTeams = null;
-    }
-
-  }
+}
 
 });
 
 
-/* ADMIN LOGOUT */
+/* LOGOUT */
 
 document.getElementById("logoutBtn")
-.addEventListener("click", async () => {
-
-  try {
-    await signOut(auth);
-  } catch (error) {
-    alert("Logout failed: " + error.message);
-  }
-
-});
+.addEventListener("click",()=>signOut(auth));
 
 </script>
-
 </body>
 </html>
