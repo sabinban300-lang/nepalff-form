@@ -1,4 +1,3 @@
-#ff tournamnet
 
 <!DOCTYPE html>
 <html lang="en">
@@ -8,89 +7,193 @@
 <title>Free Fire Tournament Registration</title>
 
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#101010;
-  color:white;
+* {
+  box-sizing: border-box;
 }
-header{
-  text-align:center;
-  padding:25px 12px;
-  background:linear-gradient(135deg,#ff6a00,#b52b00);
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101010;
+  color: white;
 }
-header h1{margin:0;font-size:27px}
-header p{margin:8px 0 0}
-.container{width:95%;max-width:850px;margin:25px auto}
-.card{
-  background:#1d1d1d;
-  padding:22px;
-  margin-bottom:20px;
-  border-radius:12px;
-  border:1px solid #383838;
+
+header {
+  text-align: center;
+  padding: 25px 12px;
+  background: linear-gradient(135deg, #ff6a00, #b52b00);
 }
-h2{color:#ff7518;margin-top:0}
-label{display:block;margin:13px 0 6px;font-weight:bold}
-input,select{
-  width:100%;
-  padding:12px;
-  border-radius:7px;
-  border:1px solid #555;
-  background:#292929;
-  color:white;
-  font-size:15px;
+
+header h1 {
+  margin: 0;
+  font-size: 27px;
 }
-input:focus,select:focus{outline:2px solid #ff7518}
-.player{
-  padding:15px;
-  margin:15px 0;
-  border:1px solid #444;
-  border-radius:9px;
-  background:#252525;
+
+header p {
+  margin: 8px 0 0;
 }
-.player h3{color:#ff9a42;margin:0 0 10px}
-button{
-  width:100%;
-  padding:13px;
-  border:0;
-  border-radius:7px;
-  background:#ff6a00;
-  color:white;
-  font-weight:bold;
-  font-size:16px;
-  cursor:pointer;
-  margin-top:15px;
+
+.container {
+  width: 95%;
+  max-width: 900px;
+  margin: 25px auto;
 }
-button:hover{background:#e65c00}
-button:disabled{opacity:.6;cursor:not-allowed}
-.secondary{background:#555}
-.danger{background:#b3261e}
-.message{
-  padding:12px;
-  margin-top:12px;
-  border-radius:7px;
-  display:none;
-  overflow-wrap:anywhere;
+
+.card {
+  background: #1d1d1d;
+  padding: 22px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  border: 1px solid #383838;
 }
-.success{background:#14532d}
-.error{background:#7f1d1d}
-#adminPanel{display:none}
-.table-wrap{overflow-x:auto}
-table{
-  width:100%;
-  border-collapse:collapse;
-  min-width:700px;
+
+h2 {
+  color: #ff7518;
+  margin-top: 0;
 }
-th,td{
-  padding:10px;
-  border:1px solid #444;
-  text-align:left;
-  font-size:13px;
-  white-space:pre-line;
+
+label {
+  display: block;
+  margin: 13px 0 6px;
+  font-weight: bold;
 }
-th{background:#333;color:#ff9a42}
-footer{text-align:center;color:#aaa;padding:20px}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 7px;
+  border: 1px solid #555;
+  background: #292929;
+  color: white;
+  font-size: 15px;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #ff7518;
+}
+
+.player {
+  padding: 15px;
+  margin: 15px 0;
+  border: 1px solid #444;
+  border-radius: 9px;
+  background: #252525;
+}
+
+.player h3 {
+  color: #ff9a42;
+  margin: 0 0 10px;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 7px;
+  background: #ff6a00;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:hover {
+  background: #e65c00;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: #555;
+}
+
+.danger {
+  background: #b3261e;
+}
+
+.message {
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 7px;
+  display: none;
+  overflow-wrap: anywhere;
+}
+
+.success {
+  background: #14532d;
+}
+
+.error {
+  background: #7f1d1d;
+}
+
+#adminPanel {
+  display: none;
+}
+
+/* BLUE TABLE + YELLOW TEXT */
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 9px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+  background: #063b78;
+}
+
+th, td {
+  padding: 12px;
+  border: 1px solid #4c9aff;
+  text-align: left;
+  font-size: 14px;
+  color: #ffeb3b;
+  white-space: pre-line;
+}
+
+th {
+  background: #002b5c;
+  color: #ffeb3b;
+  font-weight: bold;
+}
+
+td {
+  background: #07509b;
+  color: #ffeb3b;
+}
+
+tr:hover td {
+  background: #0b65b8;
+}
+
+td button {
+  min-width: 75px;
+  margin: 0;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  color: #aaa;
+  padding: 20px;
+}
+
+@media(max-width:600px) {
+  .card {
+    padding: 15px;
+  }
+
+  header h1 {
+    font-size: 22px;
+  }
+}
 </style>
 </head>
 
@@ -103,19 +206,22 @@ footer{text-align:center;color:#aaa;padding:20px}
 
 <div class="container">
 
-  <!-- REGISTRATION FORM -->
+  <!-- REGISTRATION -->
+
   <section class="card">
     <h2>📝 Team Registration</h2>
 
     <form id="registrationForm">
 
       <label>Team Name</label>
-      <input id="teamName" type="text" required placeholder="Enter Team Name">
+      <input id="teamName" type="text" required
+        placeholder="Enter Team Name">
 
       <div id="players"></div>
 
       <label>Place / Address</label>
-      <input id="place" type="text" required placeholder="Enter your place">
+      <input id="place" type="text" required
+        placeholder="Enter your place">
 
       <label>Country</label>
       <select id="country" required>
@@ -126,13 +232,9 @@ footer{text-align:center;color:#aaa;padding:20px}
       </select>
 
       <label>Team Gmail</label>
-      <input
-        id="gmail"
-        type="email"
-        required
+      <input id="gmail" type="email" required
         pattern="[a-zA-Z0-9._%+-]+@gmail\.com$"
-        placeholder="example@gmail.com"
-      >
+        placeholder="example@gmail.com">
 
       <label>Payment Method</label>
       <select id="payment" required>
@@ -143,7 +245,10 @@ footer{text-align:center;color:#aaa;padding:20px}
         <option value="IME Pay">IME Pay</option>
       </select>
 
-      <button id="registerBtn" type="submit">REGISTER TEAM</button>
+      <button id="registerBtn" type="submit">
+        REGISTER TEAM
+      </button>
+
       <div id="formMessage" class="message"></div>
 
     </form>
@@ -151,28 +256,24 @@ footer{text-align:center;color:#aaa;padding:20px}
 
 
   <!-- ADMIN LOGIN -->
+
   <section class="card" id="loginCard">
     <h2>🔐 Admin Login</h2>
 
     <form id="adminLoginForm">
 
       <label>Admin Gmail</label>
-      <input
-        id="adminEmail"
-        type="email"
-        required
-        placeholder="Enter Admin Gmail"
-      >
+      <input id="adminEmail" type="email" required
+        placeholder="Enter Admin Gmail">
 
       <label>Admin Password</label>
-      <input
-        id="adminPassword"
-        type="password"
-        required
-        placeholder="Enter Admin Password"
-      >
+      <input id="adminPassword" type="password" required
+        placeholder="Enter Admin Password">
 
-      <button id="loginBtn" type="submit">ADMIN LOGIN</button>
+      <button id="loginBtn" type="submit">
+        ADMIN LOGIN
+      </button>
+
       <div id="loginMessage" class="message"></div>
 
     </form>
@@ -180,6 +281,7 @@ footer{text-align:center;color:#aaa;padding:20px}
 
 
   <!-- ADMIN DASHBOARD -->
+
   <section class="card" id="adminPanel">
 
     <h2>👑 Admin Dashboard</h2>
@@ -193,13 +295,15 @@ footer{text-align:center;color:#aaa;padding:20px}
       LOGOUT
     </button>
 
-    <h2 style="margin-top:25px">Registered Teams</h2>
+    <h2 style="margin-top:25px">
+      Registered Teams
+    </h2>
 
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Team</th>
+            <th>Team Name</th>
             <th>Players</th>
             <th>Place</th>
             <th>Country</th>
@@ -228,9 +332,7 @@ footer{text-align:center;color:#aaa;padding:20px}
 
 <script type="module">
 
-/* =====================================
-   FIREBASE IMPORTS
-===================================== */
+/* FIREBASE IMPORTS */
 
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
@@ -257,9 +359,7 @@ import {
 "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
 
-/* =====================================
-   YOUR FIREBASE CONFIG
-===================================== */
+/* YOUR FIREBASE CONFIG */
 
 const firebaseConfig = {
   apiKey: "AIzaSyCrfwA64GTcWDLs_5SkLy7f-7XZ1R2G5Tg",
@@ -273,18 +373,14 @@ const firebaseConfig = {
 };
 
 
-/* =====================================
-   CONNECT FIREBASE
-===================================== */
+/* CONNECT FIREBASE */
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
 
 
-/* =====================================
-   MESSAGE FUNCTION
-===================================== */
+/* MESSAGE FUNCTION */
 
 function showMessage(id, message, success) {
   const element = document.getElementById(id);
@@ -297,9 +393,7 @@ function showMessage(id, message, success) {
 }
 
 
-/* =====================================
-   CREATE FOUR PLAYER FORMS
-===================================== */
+/* CREATE FOUR PLAYER FORMS */
 
 const playersDiv = document.getElementById("players");
 
@@ -333,14 +427,10 @@ for (let i = 1; i <= 4; i++) {
 }
 
 
-/* =====================================
-   TEAM REGISTRATION
-===================================== */
+/* TEAM REGISTRATION */
 
-const registrationForm =
-document.getElementById("registrationForm");
-
-registrationForm.addEventListener("submit", async (event) => {
+document.getElementById("registrationForm")
+.addEventListener("submit", async (event) => {
 
   event.preventDefault();
 
@@ -396,10 +486,10 @@ registrationForm.addEventListener("submit", async (event) => {
         uid,
         phone
       });
+
     }
 
     await addDoc(collection(db, "teams"), {
-
       teamName,
       players,
       place,
@@ -407,7 +497,6 @@ registrationForm.addEventListener("submit", async (event) => {
       gmail,
       payment,
       createdAt: serverTimestamp()
-
     });
 
     showMessage(
@@ -416,7 +505,7 @@ registrationForm.addEventListener("submit", async (event) => {
       true
     );
 
-    registrationForm.reset();
+    document.getElementById("registrationForm").reset();
 
   } catch (error) {
 
@@ -440,9 +529,7 @@ registrationForm.addEventListener("submit", async (event) => {
 });
 
 
-/* =====================================
-   ADMIN LOGIN - ERROR FIX
-===================================== */
+/* ADMIN LOGIN */
 
 document.getElementById("adminLoginForm")
 .addEventListener("submit", async (event) => {
@@ -530,9 +617,7 @@ document.getElementById("adminLoginForm")
 });
 
 
-/* =====================================
-   ADMIN DASHBOARD
-===================================== */
+/* ADMIN DASHBOARD */
 
 let unsubscribeTeams = null;
 
@@ -654,9 +739,7 @@ function loadTeams() {
 }
 
 
-/* =====================================
-   CHECK ADMIN LOGIN STATUS
-===================================== */
+/* LOGIN STATUS */
 
 onAuthStateChanged(auth, (user) => {
 
@@ -688,21 +771,15 @@ onAuthStateChanged(auth, (user) => {
 });
 
 
-/* =====================================
-   ADMIN LOGOUT
-===================================== */
+/* ADMIN LOGOUT */
 
 document.getElementById("logoutBtn")
 .addEventListener("click", async () => {
 
   try {
-
     await signOut(auth);
-
   } catch (error) {
-
     alert("Logout failed: " + error.message);
-
   }
 
 });
