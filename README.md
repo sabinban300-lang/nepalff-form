@@ -1,9 +1,9 @@
-#nepal tournament ff
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Fire Tournament</title>
+
+<title>BATTLE ESPORTS</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -23,15 +23,37 @@ body{
 
 header{
     text-align:center;
-    padding:30px 12px;
+    padding:22px 12px;
     background:linear-gradient(135deg,#171d35,#702700);
     border-bottom:3px solid #ff7100;
 }
 
+.logo{
+    width:75px;
+    height:75px;
+    object-fit:contain;
+    border-radius:50%;
+    border:2px solid #ff9000;
+    margin-bottom:8px;
+}
+
 header h1{
     color:#ff9000;
-    font-size:28px;
-    margin-bottom:8px;
+    font-size:30px;
+    letter-spacing:2px;
+}
+
+header p{
+    margin-top:8px;
+    color:#fff;
+}
+
+.banner{
+    width:100%;
+    max-height:300px;
+    object-fit:cover;
+    display:block;
+    border-bottom:3px solid #ff7100;
 }
 
 nav{
@@ -53,13 +75,13 @@ button{
     cursor:pointer;
 }
 
+button:hover{
+    background:#e85d00;
+}
+
 button:disabled{
     opacity:.6;
     cursor:wait;
-}
-
-button:hover{
-    background:#e85d00;
 }
 
 .container{
@@ -224,13 +246,24 @@ footer{
     margin-top:35px;
 }
 
+footer img{
+    width:45px;
+    height:45px;
+    object-fit:contain;
+    margin-bottom:8px;
+}
+
 @media(max-width:600px){
     header h1{
-        font-size:22px;
+        font-size:23px;
     }
 
     .panel{
         padding:14px;
+    }
+
+    .banner{
+        max-height:190px;
     }
 }
 </style>
@@ -239,102 +272,93 @@ footer{
 <body>
 
 <header>
-    <h1>🔥 FREE FIRE TOURNAMENT 🔥</h1>
+
+   <img src="phone222.jpg" class="logo" alt="BATTLE ESPORTS Logo">
+
+    <h1>🔥 BATTLE ESPORTS 🔥</h1>
+
     <p>Register Your Squad • Join The Battle</p>
+
 </header>
 
+<img src="new_23291.jpg" class="banner" alt="BATTLE ESPORTS Banner">
+
 <nav>
+
     <button onclick="showSection('registerSection')">
-        Team Registration
+        🏆 Team Registration
     </button>
 
     <button onclick="showSection('adminSection')">
-        Admin Login
+        🔐 Admin Login
     </button>
+
 </nav>
 
 <div class="container">
 
-<!-- TEAM REGISTRATION -->
+<!-- REGISTRATION -->
 
 <section id="registerSection" class="panel">
 
-    <h2>🏆 TEAM REGISTRATION</h2>
+<h2>🏆 BATTLE ESPORTS REGISTRATION</h2>
 
-    <form id="registerForm">
+<form id="registerForm">
 
-        <label>Team Name</label>
-        <input
-            type="text"
-            id="teamName"
-            required
-            maxlength="60"
-            placeholder="Enter Team Name"
-        >
+<label>Team Name</label>
 
-        <h3>👥 Player Details (Exactly 4 Players)</h3>
+<input type="text" id="teamName" required maxlength="60"
+placeholder="Enter Team Name">
 
-        <div id="playersContainer"></div>
+<h3>👥 Player Details (Exactly 4 Players)</h3>
 
-        <h3>📍 Team Information</h3>
+<div id="playersContainer"></div>
 
-        <label>Place / Address</label>
-        <input
-            type="text"
-            id="place"
-            required
-            maxlength="150"
-            placeholder="Enter your place"
-        >
+<h3>📍 Team Information</h3>
 
-        <label>Team Leader Phone Number (10 Digits)</label>
-        <input
-            type="tel"
-            id="leaderPhone"
-            required
-            inputmode="numeric"
-            pattern="[0-9]{10}"
-            minlength="10"
-            maxlength="10"
-            placeholder="Enter Leader Phone Number"
-        >
+<label>Place / Address</label>
 
-        <label>Country</label>
-        <select id="country" required>
-            <option value="">Select Country</option>
-            <option value="Nepal">Nepal</option>
-            <option value="Bangladesh">Bangladesh</option>
-            <option value="India">India</option>
-        </select>
+<input type="text" id="place" required maxlength="150"
+placeholder="Enter your place">
 
-        <label>Team Gmail</label>
-        <input
-            type="email"
-            id="gmail"
-            required
-            placeholder="example@gmail.com"
-        >
+<label>Team Leader Phone Number (10 Digits)</label>
 
-        <label>Payment Method</label>
-        <select id="payment" required>
-            <option value="">Select Payment Method</option>
-            <option value="eSewa">eSewa</option>
-            <option value="Khalti">Khalti</option>
-            <option value="Banking">Banking</option>
-            <option value="IME Pay">IME Pay</option>
-        </select>
+<input type="tel" id="leaderPhone" required
+inputmode="numeric" pattern="[0-9]{10}"
+minlength="10" maxlength="10"
+placeholder="Enter Leader Phone Number">
 
-        <button
-            class="main-btn"
-            id="registerButton"
-            type="submit"
-        >
-            🔥 REGISTER TEAM
-        </button>
+<label>Country</label>
 
-        <div id="registerMessage" class="message"></div>
+<select id="country" required>
+<option value="">Select Country</option>
+<option value="Nepal">Nepal</option>
+<option value="Bangladesh">Bangladesh</option>
+<option value="India">India</option>
+</select>
 
-    </form>
+<label>Team Gmail</label>
+
+<input type="email" id="gmail" required
+placeholder="example@gmail.com">
+
+<label>Payment Method</label>
+
+<select id="payment" required>
+<option value="">Select Payment Method</option>
+<option value="eSewa">eSewa</option>
+<option value="Khalti">Khalti</option>
+<option value="Banking">Banking</option>
+<option value="IME Pay">IME Pay</option>
+</select>
+
+<button class="main-btn" id="registerButton" type="submit">
+🔥 REGISTER TEAM
+</button>
+
+<div id="registerMessage" class="message"></div>
+
+</form>
 </section>
 
 
@@ -342,111 +366,94 @@ footer{
 
 <section id="adminSection" class="panel hidden">
 
-    <h2>🔐 ADMIN LOGIN</h2>
+<h2>🔐 ADMIN LOGIN</h2>
 
-    <form id="loginForm">
+<form id="loginForm">
 
-        <label>Admin Gmail</label>
-        <input
-            type="email"
-            id="adminEmail"
-            required
-            placeholder="Enter Admin Gmail"
-        >
+<label>Admin Gmail</label>
 
-        <label>Password</label>
-        <input
-            type="password"
-            id="adminPassword"
-            required
-            placeholder="Enter Supabase Password"
-        >
+<input type="email" id="adminEmail" required
+placeholder="Enter Admin Gmail">
 
-        <button
-            class="main-btn"
-            id="loginButton"
-            type="submit"
-        >
-            LOGIN
-        </button>
+<label>Password</label>
 
-        <div id="loginMessage" class="message"></div>
+<input type="password" id="adminPassword" required
+placeholder="Enter Supabase Password">
 
-    </form>
+<button class="main-btn" id="loginButton" type="submit">
+LOGIN
+</button>
+
+<div id="loginMessage" class="message"></div>
+
+</form>
 </section>
 
 
-<!-- ADMIN DASHBOARD -->
+<!-- DASHBOARD -->
 
 <section id="dashboardSection" class="hidden">
 
-    <div class="panel">
+<div class="panel">
 
-        <h2>👑 ADMIN DASHBOARD</h2>
+<h2>👑 BATTLE ESPORTS ADMIN DASHBOARD</h2>
 
-        <div class="stats">
-            TOTAL REGISTERED TEAMS
+<div class="stats">
+TOTAL REGISTERED TEAMS
+<strong id="totalTeams">0</strong>
+</div>
 
-            <strong id="totalTeams">0</strong>
-        </div>
+<button onclick="loadTeams()">🔄 Refresh Teams</button>
 
-        <button onclick="loadTeams()">
-            🔄 Refresh Teams
-        </button>
+<button class="logout-btn" onclick="logout()">Logout</button>
 
-        <button class="logout-btn" onclick="logout()">
-            Logout
-        </button>
+<div id="dashboardMessage" class="message"></div>
 
-        <div id="dashboardMessage" class="message"></div>
+</div>
 
-    </div>
+<div class="panel">
 
+<h2>📋 REGISTERED TEAMS</h2>
 
-    <div class="panel">
+<div class="table-wrap">
 
-        <h2>📋 REGISTERED TEAMS</h2>
+<table>
 
-        <p style="text-align:center;color:#00ff00;margin-bottom:12px">
-            Red Background • Green Text
-        </p>
+<thead>
+<tr>
+<th>Team Name</th>
+<th>Players</th>
+<th>Place</th>
+<th>Leader Phone</th>
+<th>Country</th>
+<th>Gmail</th>
+<th>Payment</th>
+<th>Date</th>
+<th>Action</th>
+</tr>
+</thead>
 
-        <div class="table-wrap">
+<tbody id="teamsTable">
+<tr><td colspan="9">No teams loaded.</td></tr>
+</tbody>
 
-            <table>
+</table>
 
-                <thead>
-                    <tr>
-                        <th>Team Name</th>
-                        <th>Players</th>
-                        <th>Place</th>
-                        <th>Leader Phone</th>
-                        <th>Country</th>
-                        <th>Gmail</th>
-                        <th>Payment</th>
-                        <th>Date</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-
-                <tbody id="teamsTable">
-                    <tr>
-                        <td colspan="9">No teams loaded.</td>
-                    </tr>
-                </tbody>
-
-            </table>
-
-        </div>
-    </div>
+</div>
+</div>
 
 </section>
 
 </div>
 
 <footer>
-    <p>🔥 Free Fire Tournament Registration 🔥</p>
-    <p>© 2027 All Rights Reserved</p>
+
+<img src="photo WPS.jpg" alt="Logo">
+
+<p>🔥 BATTLE ESPORTS 🔥</p>
+
+<p>© 2027 All Rights Reserved</p>
+
 </footer>
 
 
@@ -459,12 +466,12 @@ const SUPABASE_URL="https://orednfypyznmvzbencda.supabase.co";
 const SUPABASE_KEY="sb_publishable_Cv4gDmUuQlNDZ0n4a3f_wA_z8tJeNdE";
 
 const db=window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
+SUPABASE_URL,
+SUPABASE_KEY
 );
 
 
-// FOUR PLAYER FORMS
+// FOUR PLAYERS
 
 const playersContainer=document.getElementById("playersContainer");
 
@@ -480,23 +487,13 @@ for(let i=1;i<=4;i++){
 
         <label>Player Name</label>
 
-        <input
-            type="text"
-            class="playerName"
-            required
-            maxlength="60"
-            placeholder="Player Name"
-        >
+        <input type="text" class="playerName"
+        required maxlength="60" placeholder="Player Name">
 
         <label>Free Fire UID</label>
 
-        <input
-            type="text"
-            class="playerUid"
-            required
-            maxlength="30"
-            placeholder="Free Fire UID"
-        >
+        <input type="text" class="playerUid"
+        required maxlength="30" placeholder="Free Fire UID">
 
     `;
 
@@ -520,7 +517,7 @@ function showSection(id){
 }
 
 
-// MESSAGES
+// MESSAGE
 
 function showMessage(id,msg,type){
 
@@ -560,7 +557,7 @@ function escapeHTML(value){
 }
 
 
-// TEAM REGISTRATION
+// REGISTRATION
 
 document.getElementById("registerForm").addEventListener("submit",async function(e){
 
@@ -588,20 +585,17 @@ document.getElementById("registerForm").addEventListener("submit",async function
 
         const leaderPhone=document.getElementById("leaderPhone").value.trim();
 
-
         if(!/^[0-9]{10}$/.test(leaderPhone)){
 
-            throw new Error("Team Leader Phone Number must be 10 digits.");
+            throw new Error("Leader Phone Number must be 10 digits.");
 
         }
-
 
         const names=document.querySelectorAll(".playerName");
 
         const uids=document.querySelectorAll(".playerUid");
 
         const players=[];
-
 
         for(let i=0;i<4;i++){
 
@@ -614,7 +608,6 @@ document.getElementById("registerForm").addEventListener("submit",async function
             });
 
         }
-
 
         const {error}=await db.from("teams").insert([{
 
@@ -634,19 +627,15 @@ document.getElementById("registerForm").addEventListener("submit",async function
 
         }]);
 
-
         if(error)throw error;
-
 
         showMessage(
             "registerMessage",
-            "🎉 Team Registration Successful!",
+            "🎉 BATTLE ESPORTS Team Registration Successful!",
             "success"
         );
 
-
         document.getElementById("registerForm").reset();
-
 
     }catch(error){
 
@@ -689,7 +678,6 @@ document.getElementById("loginForm").addEventListener("submit",async function(e)
 
         const password=document.getElementById("adminPassword").value;
 
-
         const {data,error}=await db.auth.signInWithPassword({
 
             email:email,
@@ -698,9 +686,7 @@ document.getElementById("loginForm").addEventListener("submit",async function(e)
 
         });
 
-
         if(error)throw error;
-
 
         const {data:admin,error:adminError}=await db
 
@@ -712,23 +698,19 @@ document.getElementById("loginForm").addEventListener("submit",async function(e)
 
             .maybeSingle();
 
-
         if(adminError)throw adminError;
-
 
         if(!admin){
 
             await db.auth.signOut();
 
-            throw new Error("तपाईं Admin हुनुहुन्न।");
+            throw new Error("You are not an Admin.");
 
         }
-
 
         showSection("dashboardSection");
 
         await loadTeams();
-
 
     }catch(error){
 
@@ -771,23 +753,19 @@ async function loadTeams(){
 
             .order("created_at",{ascending:false});
 
-
         if(error)throw error;
-
 
         const teams=data||[];
 
         document.getElementById("totalTeams").textContent=teams.length;
 
-
         if(teams.length===0){
 
-            table.innerHTML='<tr><td colspan="9">अहिलेसम्म कुनै Team दर्ता भएको छैन।</td></tr>';
+            table.innerHTML='<tr><td colspan="9">No teams registered.</td></tr>';
 
             return;
 
         }
-
 
         table.innerHTML=teams.map(team=>{
 
@@ -809,13 +787,9 @@ async function loadTeams(){
 
             :"No player data";
 
-
             const date=team.created_at
-
-                ?new Date(team.created_at).toLocaleString()
-
-                :"-";
-
+            ?new Date(team.created_at).toLocaleString()
+            :"-";
 
             return `
 
@@ -839,11 +813,11 @@ async function loadTeams(){
 
                     <td>
 
-                        <button
-                            class="delete-btn"
-                            data-id="${escapeHTML(team.id)}"
-                        >
+                        <button class="delete-btn"
+                        data-id="${escapeHTML(team.id)}">
+
                             DELETE
+
                         </button>
 
                     </td>
@@ -854,12 +828,11 @@ async function loadTeams(){
 
         }).join("");
 
-
     }catch(error){
 
         console.error(error);
 
-        table.innerHTML='<tr><td colspan="9">Teams load गर्न सकिएन।</td></tr>';
+        table.innerHTML='<tr><td colspan="9">Teams could not load.</td></tr>';
 
         showMessage(
             "dashboardMessage",
@@ -872,13 +845,11 @@ async function loadTeams(){
 }
 
 
-// TWO TAP DELETE SYSTEM
+// TWO TAP DELETE
 
 const deleteTimers={};
 
 async function deleteTeam(id,button){
-
-    // FIRST TAP
 
     if(button.dataset.armed!=="true"){
 
@@ -887,7 +858,6 @@ async function deleteTeam(id,button){
         button.textContent="TAP AGAIN!";
 
         button.classList.add("confirm");
-
 
         deleteTimers[id]=setTimeout(()=>{
 
@@ -903,15 +873,11 @@ async function deleteTeam(id,button){
 
     }
 
-
-    // SECOND TAP
-
     clearTimeout(deleteTimers[id]);
 
     button.disabled=true;
 
     button.textContent="DELETING...";
-
 
     try{
 
@@ -923,9 +889,7 @@ async function deleteTeam(id,button){
 
             .eq("id",id);
 
-
         if(error)throw error;
-
 
         showMessage(
             "dashboardMessage",
@@ -933,9 +897,7 @@ async function deleteTeam(id,button){
             "success"
         );
 
-
         await loadTeams();
-
 
     }catch(error){
 
@@ -949,7 +911,6 @@ async function deleteTeam(id,button){
 
         button.classList.remove("confirm");
 
-
         showMessage(
             "dashboardMessage",
             "Delete Failed: "+error.message,
@@ -961,7 +922,7 @@ async function deleteTeam(id,button){
 }
 
 
-// DELETE BUTTON CLICK EVENT
+// DELETE BUTTON EVENT
 
 document.getElementById("teamsTable").addEventListener("click",function(e){
 
@@ -969,9 +930,7 @@ document.getElementById("teamsTable").addEventListener("click",function(e){
 
     if(!button)return;
 
-    const id=button.dataset.id;
-
-    deleteTeam(id,button);
+    deleteTeam(button.dataset.id,button);
 
 });
 
@@ -1009,7 +968,6 @@ async function checkSession(){
 
         if(!data.session)return;
 
-
         const {data:admin,error}=await db
 
             .from("admins")
@@ -1020,9 +978,7 @@ async function checkSession(){
 
             .maybeSingle();
 
-
         if(error)throw error;
-
 
         if(admin){
 
@@ -1043,7 +999,6 @@ async function checkSession(){
     }
 
 }
-
 
 checkSession();
 
