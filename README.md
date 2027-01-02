@@ -1,560 +1,847 @@
-#tournament of nepal
-
-<!DOCTYPE html>
+#nepal tournament ff
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Fire Tournament</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Fire Tournament</title>
 
-<style>
-*{box-sizing:border-box}
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#101010;
-  color:white;
-}
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
 
-header{
-  text-align:center;
-  padding:25px 12px;
-  background:linear-gradient(135deg,#ff6a00,#b52b00);
-}
+    body {
+      background: #090d18;
+      color: white;
+      min-height: 100vh;
+    }
 
-header h1{margin:0;font-size:27px}
+    header {
+      text-align: center;
+      padding: 30px 15px;
+      background: linear-gradient(135deg, #171d35, #6b2509);
+      border-bottom: 3px solid #ff6b00;
+    }
 
-.container{
-  width:95%;
-  max-width:1000px;
-  margin:25px auto;
-}
+    header h1 {
+      color: #ff8a00;
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
 
-.card{
-  background:#1d1d1d;
-  padding:22px;
-  margin-bottom:20px;
-  border-radius:12px;
-  border:1px solid #383838;
-}
+    header p {
+      color: #ddd;
+    }
 
-h2{color:#ff7518}
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 15px;
+      background: #111827;
+    }
 
-label{
-  display:block;
-  margin:13px 0 6px;
-  font-weight:bold;
-}
+    button {
+      border: none;
+      padding: 12px 18px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+      background: #ff7100;
+      color: white;
+    }
 
-input,select{
-  width:100%;
-  padding:12px;
-  border-radius:7px;
-  border:1px solid #555;
-  background:#292929;
-  color:white;
-  font-size:15px;
-}
+    button:hover {
+      background: #e85d00;
+    }
 
-.player{
-  padding:15px;
-  margin:15px 0;
-  border:1px solid #444;
-  border-radius:9px;
-  background:#252525;
-}
+    .container {
+      width: 94%;
+      max-width: 900px;
+      margin: 25px auto;
+    }
 
-.player h3{color:#ff9a42}
+    .panel {
+      background: #151d30;
+      border: 1px solid #34415b;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 25px;
+      box-shadow: 0 5px 20px #0005;
+    }
 
-button{
-  width:100%;
-  padding:13px;
-  border:0;
-  border-radius:7px;
-  background:#ff6a00;
-  color:white;
-  font-weight:bold;
-  font-size:16px;
-  cursor:pointer;
-  margin-top:15px;
-}
+    h2 {
+      color: #ff8a00;
+      margin-bottom: 18px;
+      text-align: center;
+    }
 
-button:disabled{opacity:.6}
+    h3 {
+      color: #ffd000;
+      margin: 20px 0 12px;
+    }
 
-.secondary{background:#555}
-.danger{background:#b3261e}
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      color: #ffd36a;
+      font-size: 14px;
+    }
 
-.message{
-  padding:12px;
-  margin-top:12px;
-  border-radius:7px;
-  display:none;
-  overflow-wrap:anywhere;
-}
+    input, select {
+      width: 100%;
+      padding: 12px;
+      background: #0b1220;
+      border: 1px solid #46536c;
+      border-radius: 7px;
+      color: white;
+      outline: none;
+    }
 
-.success{background:#14532d}
-.error{background:#7f1d1d}
+    input:focus, select:focus {
+      border-color: #ff8500;
+    }
 
-#adminPanel{display:none}
+    .player-box {
+      background: #10192b;
+      border: 1px solid #384763;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 9px;
+    }
 
-/* REGISTERED TEAMS BLUE AND YELLOW TABLE */
+    .main-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px;
+      font-size: 16px;
+      background: linear-gradient(90deg, #ff4d00, #ff9900);
+    }
 
-.table-wrap{
-  width:100%;
-  overflow-x:auto;
-  border-radius:10px;
-}
+    .hidden {
+      display: none !important;
+    }
 
-#teamTableDisplay{
-  width:100%;
-  min-width:750px;
-  border-collapse:collapse;
-  background:#064b91;
-}
+    .message {
+      padding: 12px;
+      border-radius: 7px;
+      margin-top: 15px;
+      text-align: center;
+      display: none;
+      overflow-wrap: anywhere;
+    }
 
-#teamTableDisplay th{
-  background:#002b5c;
-  color:#ffeb3b;
-  border:1px solid #4c9aff;
-  padding:13px;
-  text-align:left;
-}
+    .success {
+      display: block;
+      background: #124a31;
+      color: #8affbd;
+    }
 
-#teamTableDisplay td{
-  background:#07509b;
-  color:#ffeb3b;
-  border:1px solid #4c9aff;
-  padding:12px;
-  white-space:pre-line;
-  vertical-align:top;
-}
+    .error {
+      display: block;
+      background: #571d25;
+      color: #ffb3b3;
+    }
 
-#teamTableDisplay tr:hover td{
-  background:#0b65b8;
-}
+    .stats {
+      background: #102c50;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
 
-#teamTableDisplay button{
-  width:auto;
-  min-width:75px;
-  margin:0;
-  background:#c62828;
-}
+    .stats strong {
+      display: block;
+      color: #ffd000;
+      font-size: 32px;
+      margin-top: 8px;
+    }
 
-footer{
-  text-align:center;
-  color:#aaa;
-  padding:20px;
-}
+    .table-wrap {
+      overflow-x: auto;
+      width: 100%;
+    }
 
-@media(max-width:600px){
-  .card{padding:15px}
-  header h1{font-size:22px}
-}
-</style>
+    table {
+      width: 100%;
+      min-width: 700px;
+      border-collapse: collapse;
+      margin-top: 15px;
+      background: #0751a0;
+      color: #ffeb00;
+    }
+
+    th, td {
+      border: 1px solid #78a9ff;
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #06346e;
+    }
+
+    td {
+      overflow-wrap: anywhere;
+    }
+
+    .delete-btn {
+      background: #c62828;
+      padding: 8px 12px;
+    }
+
+    .logout-btn {
+      background: #a52323;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #aaa;
+      background: #111827;
+      margin-top: 35px;
+    }
+
+    @media(max-width: 600px) {
+      header h1 {
+        font-size: 23px;
+      }
+
+      .panel {
+        padding: 15px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
   <h1>🔥 FREE FIRE TOURNAMENT 🔥</h1>
-  <p>Team Registration Form</p>
+  <p>Register Your Squad • Join The Battle</p>
 </header>
+
+<nav>
+  <button onclick="showSection('registerSection')">
+    Team Registration
+  </button>
+
+  <button onclick="showSection('adminSection')">
+    Admin Login
+  </button>
+</nav>
 
 <div class="container">
 
-<section class="card">
-<h2>📝 Team Registration</h2>
+  <!-- REGISTRATION SECTION -->
 
-<form id="registrationForm">
+  <section id="registerSection" class="panel">
+    <h2>🏆 TEAM REGISTRATION</h2>
 
-<label>Team Name</label>
-<input id="teamName" required>
+    <form id="registerForm">
 
-<div id="players"></div>
+      <label>Team Name</label>
+      <input type="text" id="teamName" required maxlength="60"
+        placeholder="Enter Team Name">
 
-<label>Place / Address</label>
-<input id="place" required>
+      <h3>👥 Player Details (Exactly 4 Players)</h3>
 
-<label>Country</label>
-<select id="country" required>
-<option value="">Select Country</option>
-<option>Nepal</option>
-<option>Bangladesh</option>
-<option>India</option>
-</select>
+      <div id="playersContainer"></div>
 
-<label>Team Gmail</label>
-<input id="gmail" type="email"
-pattern="[a-zA-Z0-9._%+-]+@gmail\.com$"
-required placeholder="example@gmail.com">
+      <h3>📍 Team Information</h3>
 
-<label>Payment Method</label>
-<select id="payment" required>
-<option value="">Select Payment Method</option>
-<option>eSewa</option>
-<option>Khalti</option>
-<option>Banking</option>
-<option>IME Pay</option>
-</select>
+      <label>Place / Address</label>
+      <input type="text" id="place" required maxlength="150"
+        placeholder="Enter your place">
 
-<button id="registerBtn" type="submit">
-REGISTER TEAM
-</button>
+      <label>Country</label>
+      <select id="country" required>
+        <option value="">Select Country</option>
+        <option value="Nepal">Nepal</option>
+        <option value="Bangladesh">Bangladesh</option>
+        <option value="India">India</option>
+      </select>
 
-<div id="formMessage" class="message"></div>
+      <label>Team Gmail</label>
+      <input type="email" id="gmail" required
+        placeholder="example@gmail.com">
 
-</form>
-</section>
+      <label>Payment Method</label>
+      <select id="payment" required>
+        <option value="">Select Payment Method</option>
+        <option value="eSewa">eSewa</option>
+        <option value="Khalti">Khalti</option>
+        <option value="Banking">Banking</option>
+        <option value="IME Pay">IME Pay</option>
+      </select>
 
+      <button class="main-btn" id="registerButton" type="submit">
+        🔥 REGISTER TEAM
+      </button>
 
-<section class="card" id="loginCard">
-<h2>🔐 Admin Login</h2>
+      <div id="registerMessage" class="message"></div>
 
-<form id="adminLoginForm">
-
-<label>Admin Gmail</label>
-<input id="adminEmail" type="email" required>
-
-<label>Admin Password</label>
-<input id="adminPassword" type="password" required>
-
-<button id="loginBtn" type="submit">
-ADMIN LOGIN
-</button>
-
-<div id="loginMessage" class="message"></div>
-
-</form>
-</section>
+    </form>
+  </section>
 
 
-<section class="card" id="adminPanel">
+  <!-- ADMIN LOGIN SECTION -->
 
-<h2>👑 Admin Dashboard</h2>
+  <section id="adminSection" class="panel hidden">
+    <h2>🔐 ADMIN LOGIN</h2>
 
-<p>Total Registered Teams:
-<strong id="totalTeams">0</strong></p>
+    <form id="loginForm">
 
-<button id="logoutBtn" class="secondary" type="button">
-LOGOUT
-</button>
+      <label>Admin Gmail</label>
+      <input type="email" id="adminEmail" required
+        placeholder="Enter Admin Gmail">
 
-<h2>Registered Teams</h2>
+      <label>Password</label>
+      <input type="password" id="adminPassword" required
+        placeholder="Enter Supabase password">
 
-<div class="table-wrap">
-<table id="teamTableDisplay">
+      <button class="main-btn" id="loginButton" type="submit">
+        LOGIN
+      </button>
 
-<thead>
-<tr>
-<th>Team Name</th>
-<th>Players</th>
-<th>Place</th>
-<th>Country</th>
-<th>Gmail</th>
-<th>Payment</th>
-<th>Action</th>
-</tr>
-</thead>
+      <div id="loginMessage" class="message"></div>
 
-<tbody id="teamTable">
-<tr><td colspan="7">No teams loaded.</td></tr>
-</tbody>
+    </form>
+  </section>
 
-</table>
+
+  <!-- ADMIN DASHBOARD -->
+
+  <section id="dashboardSection" class="hidden">
+
+    <div class="panel">
+      <h2>👑 ADMIN DASHBOARD</h2>
+
+      <div class="stats">
+        TOTAL REGISTERED TEAMS
+        <strong id="totalTeams">0</strong>
+      </div>
+
+      <button onclick="loadTeams()">🔄 Refresh Teams</button>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+
+      <div id="dashboardMessage" class="message"></div>
+    </div>
+
+    <div class="panel">
+      <h2>📋 REGISTERED TEAMS</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Team Name</th>
+              <th>Players</th>
+              <th>Place</th>
+              <th>Country</th>
+              <th>Gmail</th>
+              <th>Payment</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="teamsTable">
+            <tr>
+              <td colspan="8">No teams loaded.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+
 </div>
 
-</section>
-</div>
+<footer>
+  <p>🔥 Free Fire Tournament Registration 🔥</p>
+  <p>© 2027 All Rights Reserved</p>
+</footer>
 
-<footer>Free Fire Tournament Registration</footer>
 
+<script>
+  // SUPABASE CONNECTION
 
-<script type="module">
+  const SUPABASE_URL = "https://orednfypyznmvzbencda.supabase.co";
 
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+  const SUPABASE_KEY =
+    "sb_publishable_Cv4gDmUuQlNDZ0n4a3f_wA_z8tJeNdE";
 
-import {
-getFirestore,collection,addDoc,onSnapshot,
-query,orderBy,deleteDoc,doc,serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+  const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
 
-import {
-getAuth,signInWithEmailAndPassword,
-onAuthStateChanged,signOut
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
+  // CREATE FOUR PLAYER FORMS
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCrfwA64GTcWDLs_5SkLy7f-7XZ1R2G5Tg",
-  authDomain: "free-fire-tournament-b1655.firebaseapp.com",
-  databaseURL: "https://free-fire-tournament-b1655-default-rtdb.firebaseio.com",
-  projectId: "free-fire-tournament-b1655",
-  storageBucket: "free-fire-tournament-b1655.firebasestorage.app",
-  messagingSenderId: "294244689508",
-  appId: "1:294244689508:web:66cd5df56c9604b3932171",
-  measurementId: "G-G0E23D7PSD"
-};
+  const playersContainer =
+    document.getElementById("playersContainer");
 
-const app=initializeApp(firebaseConfig);
-const db=getFirestore(app);
-const auth=getAuth(app);
+  for (let i = 1; i <= 4; i++) {
+    const player = document.createElement("div");
 
+    player.className = "player-box";
 
-function showMessage(id,message,success){
-const el=document.getElementById(id);
-el.textContent=message;
-el.className="message "+(success?"success":"error");
-el.style.display="block";
-}
+    player.innerHTML = `
+      <h3>PLAYER ${i}</h3>
 
+      <label>Player Name</label>
+      <input type="text" class="playerName" required maxlength="60"
+        placeholder="Player Name">
 
-/* FOUR PLAYERS */
+      <label>Game Name</label>
+      <input type="text" class="gameName" required maxlength="60"
+        placeholder="Free Fire Game Name">
 
-const playersDiv=document.getElementById("players");
+      <label>Free Fire UID</label>
+      <input type="text" class="playerUid" required
+        maxlength="30" placeholder="Free Fire UID">
 
-for(let i=1;i<=4;i++){
+      <label>Phone Number (10 Digits)</label>
+      <input type="tel" class="playerPhone" required
+        inputmode="numeric" pattern="[0-9]{10}"
+        maxlength="10" minlength="10"
+        placeholder="Enter 10 digit phone number">
+    `;
 
-const div=document.createElement("div");
-div.className="player";
+    playersContainer.appendChild(player);
+  }
 
-div.innerHTML=`
-<h3>Player ${i}</h3>
 
-<label>Player Name</label>
-<input id="playerName${i}" required>
+  // SHOW SECTIONS
 
-<label>Game Name</label>
-<input id="gameName${i}" required>
+  function showSection(sectionId) {
+    document.getElementById("registerSection")
+      .classList.add("hidden");
 
-<label>Free Fire UID</label>
-<input id="uid${i}" required>
+    document.getElementById("adminSection")
+      .classList.add("hidden");
 
-<label>Phone Number (10 digits)</label>
-<input id="phone${i}" type="tel"
-pattern="[0-9]{10}" maxlength="10"
-inputmode="numeric" required>
-`;
+    document.getElementById("dashboardSection")
+      .classList.add("hidden");
 
-playersDiv.appendChild(div);
-}
+    document.getElementById(sectionId)
+      .classList.remove("hidden");
+  }
 
 
-/* REGISTRATION */
+  // MESSAGE FUNCTION
 
-document.getElementById("registrationForm")
-.addEventListener("submit",async(e)=>{
+  function showMessage(id, message, type) {
+    const element = document.getElementById(id);
 
-e.preventDefault();
+    element.textContent = message;
+    element.className = "message " + type;
+  }
 
-const btn=document.getElementById("registerBtn");
-btn.disabled=true;
-btn.textContent="REGISTERING...";
+  function clearMessage(id) {
+    const element = document.getElementById(id);
 
-try{
+    element.textContent = "";
+    element.className = "message";
+  }
 
-const players=[];
 
-for(let i=1;i<=4;i++){
+  // SAFE HTML DISPLAY
 
-const name=document.getElementById(`playerName${i}`).value.trim();
-const gameName=document.getElementById(`gameName${i}`).value.trim();
-const uid=document.getElementById(`uid${i}`).value.trim();
-const phone=document.getElementById(`phone${i}`).value.trim();
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
 
-if(!name||!gameName||!uid||!/^[0-9]{10}$/.test(phone)){
-throw new Error("Player "+i+": Please check all details and phone number.");
-}
 
-players.push({name,gameName,uid,phone});
-}
+  // TEAM REGISTRATION
 
-const data={
-teamName:document.getElementById("teamName").value.trim(),
-players,
-place:document.getElementById("place").value.trim(),
-country:document.getElementById("country").value,
-gmail:document.getElementById("gmail").value.trim(),
-payment:document.getElementById("payment").value,
-createdAt:serverTimestamp()
-};
+  document.getElementById("registerForm")
+    .addEventListener("submit", async function(event) {
 
-await addDoc(collection(db,"teams"),data);
+    event.preventDefault();
 
-showMessage("formMessage","Registration successful!",true);
-document.getElementById("registrationForm").reset();
+    clearMessage("registerMessage");
 
-}catch(error){
+    const button = document.getElementById("registerButton");
 
-console.error(error);
-showMessage("formMessage",error.code?error.code+": "+error.message:error.message,false);
+    button.disabled = true;
+    button.textContent = "Registering...";
 
-}finally{
+    try {
 
-btn.disabled=false;
-btn.textContent="REGISTER TEAM";
+      const teamName =
+        document.getElementById("teamName").value.trim();
 
-}
+      const place =
+        document.getElementById("place").value.trim();
 
-});
+      const country =
+        document.getElementById("country").value;
 
+      const gmail =
+        document.getElementById("gmail").value.trim();
 
-/* ADMIN LOGIN */
+      const payment =
+        document.getElementById("payment").value;
 
-document.getElementById("adminLoginForm")
-.addEventListener("submit",async(e)=>{
 
-e.preventDefault();
+      const playerNames =
+        document.querySelectorAll(".playerName");
 
-const btn=document.getElementById("loginBtn");
-btn.disabled=true;
-btn.textContent="LOGGING IN...";
+      const gameNames =
+        document.querySelectorAll(".gameName");
 
-try{
+      const playerUids =
+        document.querySelectorAll(".playerUid");
 
-await signInWithEmailAndPassword(
-auth,
-document.getElementById("adminEmail").value.trim(),
-document.getElementById("adminPassword").value
-);
+      const playerPhones =
+        document.querySelectorAll(".playerPhone");
 
-showMessage("loginMessage","Login successful!",true);
 
-}catch(error){
+      const players = [];
 
-console.error(error);
-showMessage("loginMessage",error.code+": "+error.message,false);
+      for (let i = 0; i < 4; i++) {
 
-}finally{
+        const name = playerNames[i].value.trim();
+        const gameName = gameNames[i].value.trim();
+        const uid = playerUids[i].value.trim();
+        const phone = playerPhones[i].value.trim();
 
-btn.disabled=false;
-btn.textContent="ADMIN LOGIN";
+        if (!/^[0-9]{10}$/.test(phone)) {
+          throw new Error(
+            "Player " + (i + 1) +
+            " को Phone Number 10 अंकको हुनुपर्छ।"
+          );
+        }
 
-}
+        players.push({
+          player_name: name,
+          game_name: gameName,
+          uid: uid,
+          phone: phone
+        });
+      }
 
-});
 
+      const { error } = await db
+        .from("teams")
+        .insert([{
+          team_name: teamName,
+          players: players,
+          place: place,
+          country: country,
+          gmail: gmail,
+          payment: payment
+        }]);
 
-/* ADMIN TEAM RECORDS */
 
-let unsubscribeTeams=null;
+      if (error) throw error;
 
-function loadTeams(){
 
-if(unsubscribeTeams)unsubscribeTeams();
+      showMessage(
+        "registerMessage",
+        "🎉 Team Registration Successful! तपाईंको Team दर्ता भयो।",
+        "success"
+      );
 
-const q=query(
-collection(db,"teams"),
-orderBy("createdAt","desc")
-);
+      document.getElementById("registerForm").reset();
 
-unsubscribeTeams=onSnapshot(q,(snapshot)=>{
+    } catch (error) {
 
-document.getElementById("totalTeams").textContent=snapshot.size;
+      console.error(error);
 
-const table=document.getElementById("teamTable");
-table.innerHTML="";
+      showMessage(
+        "registerMessage",
+        "Registration Failed: " + error.message,
+        "error"
+      );
 
-if(snapshot.empty){
-table.innerHTML='<tr><td colspan="7">No teams registered yet.</td></tr>';
-return;
-}
+    } finally {
 
-snapshot.forEach((teamDoc)=>{
+      button.disabled = false;
+      button.textContent = "🔥 REGISTER TEAM";
 
-const team=teamDoc.data();
-const row=document.createElement("tr");
+    }
 
-function cell(value){
-const td=document.createElement("td");
-td.textContent=value||"";
-return td;
-}
+  });
 
-const teamCell=cell(team.teamName);
 
-const playersCell=cell((team.players||[]).map((p,i)=>
-`${i+1}. ${p.name} | ${p.gameName} | UID: ${p.uid} | Phone: ${p.phone}`
-).join("\n"));
+  // ADMIN LOGIN
 
-const placeCell=cell(team.place);
-const countryCell=cell(team.country);
-const gmailCell=cell(team.gmail);
-const paymentCell=cell(team.payment);
+  document.getElementById("loginForm")
+    .addEventListener("submit", async function(event) {
 
-const actionCell=document.createElement("td");
-const del=document.createElement("button");
+    event.preventDefault();
 
-del.textContent="DELETE";
+    clearMessage("loginMessage");
 
-del.onclick=async()=>{
+    const button = document.getElementById("loginButton");
 
-if(!confirm("Delete this team?"))return;
+    button.disabled = true;
+    button.textContent = "Logging in...";
 
-try{
-await deleteDoc(doc(db,"teams",teamDoc.id));
-}catch(error){
-alert("Delete failed: "+error.message);
-}
+    try {
 
-};
+      const email =
+        document.getElementById("adminEmail").value.trim();
 
-actionCell.appendChild(del);
+      const password =
+        document.getElementById("adminPassword").value;
 
-row.append(
-teamCell,playersCell,placeCell,
-countryCell,gmailCell,paymentCell,actionCell
-);
+      const { data, error } = await db.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
 
-table.appendChild(row);
+      if (error) throw error;
 
-});
 
-},(error)=>{
+      // CHECK WHETHER THIS USER IS AN ADMIN
 
-console.error(error);
-document.getElementById("teamTable").innerHTML=
-`<tr><td colspan="7">Database error: ${error.message}</td></tr>`;
+      const { data: admin, error: adminError } = await db
+        .from("admins")
+        .select("user_id")
+        .eq("user_id", data.user.id)
+        .maybeSingle();
 
-});
+      if (adminError) throw adminError;
 
-}
+      if (!admin) {
+        await db.auth.signOut();
+        throw new Error("तपाईं Admin हुनुहुन्न।");
+      }
 
 
-/* LOGIN STATUS */
+      showSection("dashboardSection");
 
-onAuthStateChanged(auth,(user)=>{
+      await loadTeams();
 
-const panel=document.getElementById("adminPanel");
-const login=document.getElementById("loginCard");
+    } catch (error) {
 
-if(user){
+      console.error(error);
 
-login.style.display="none";
-panel.style.display="block";
-loadTeams();
+      showMessage(
+        "loginMessage",
+        "Login Failed: " + error.message,
+        "error"
+      );
 
-}else{
+    } finally {
 
-login.style.display="block";
-panel.style.display="none";
+      button.disabled = false;
+      button.textContent = "LOGIN";
 
-if(unsubscribeTeams){
-unsubscribeTeams();
-unsubscribeTeams=null;
-}
+    }
 
-}
+  });
 
-});
 
+  // LOAD TEAMS FROM SUPABASE
 
-/* LOGOUT */
+  async function loadTeams() {
 
-document.getElementById("logoutBtn")
-.addEventListener("click",()=>signOut(auth));
+    clearMessage("dashboardMessage");
+
+    const table = document.getElementById("teamsTable");
+
+    table.innerHTML =
+      '<tr><td colspan="8">Loading teams...</td></tr>';
+
+    try {
+
+      const { data, error } = await db
+        .from("teams")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+
+      const teams = data || [];
+
+      document.getElementById("totalTeams").textContent =
+        teams.length;
+
+
+      if (teams.length === 0) {
+
+        table.innerHTML =
+          '<tr><td colspan="8">अहिलेसम्म कुनै Team दर्ता भएको छैन।</td></tr>';
+
+        return;
+      }
+
+
+      table.innerHTML = teams.map(team => {
+
+        const playerList = Array.isArray(team.players)
+          ? team.players.map((player, index) => `
+              <div style="margin-bottom:12px;">
+                <b>Player ${index + 1}</b><br>
+                Name: ${escapeHTML(player.player_name)}<br>
+                Game: ${escapeHTML(player.game_name)}<br>
+                UID: ${escapeHTML(player.uid)}<br>
+                Phone: ${escapeHTML(player.phone)}
+              </div>
+            `).join("")
+          : "No player data";
+
+        const date = team.created_at
+          ? new Date(team.created_at).toLocaleString()
+          : "-";
+
+        return `
+          <tr>
+            <td>${escapeHTML(team.team_name)}</td>
+            <td>${playerList}</td>
+            <td>${escapeHTML(team.place)}</td>
+            <td>${escapeHTML(team.country)}</td>
+            <td>${escapeHTML(team.gmail)}</td>
+            <td>${escapeHTML(team.payment)}</td>
+            <td>${escapeHTML(date)}</td>
+            <td>
+              <button class="delete-btn"
+                onclick="deleteTeam('${escapeHTML(team.id)}')">
+                DELETE
+              </button>
+            </td>
+          </tr>
+        `;
+
+      }).join("");
+
+    } catch (error) {
+
+      console.error(error);
+
+      table.innerHTML =
+        '<tr><td colspan="8">Teams load गर्न सकिएन।</td></tr>';
+
+      showMessage(
+        "dashboardMessage",
+        "Error: " + error.message,
+        "error"
+      );
+
+    }
+
+  }
+
+
+  // DELETE TEAM
+
+  async function deleteTeam(teamId) {
+
+    if (!confirm("के तपाईं यो Team Delete गर्न चाहनुहुन्छ?")) {
+      return;
+    }
+
+    try {
+
+      const { error } = await db
+        .from("teams")
+        .delete()
+        .eq("id", teamId);
+
+      if (error) throw error;
+
+      showMessage(
+        "dashboardMessage",
+        "Team Successfully Deleted!",
+        "success"
+      );
+
+      await loadTeams();
+
+    } catch (error) {
+
+      console.error(error);
+
+      showMessage(
+        "dashboardMessage",
+        "Delete Failed: " + error.message,
+        "error"
+      );
+
+    }
+
+  }
+
+
+  // ADMIN LOGOUT
+
+  async function logout() {
+
+    const { error } = await db.auth.signOut();
+
+    if (error) {
+      alert("Logout Failed: " + error.message);
+      return;
+    }
+
+    document.getElementById("loginForm").reset();
+
+    showSection("registerSection");
+
+    alert("Admin Logout Successful!");
+
+  }
+
+
+  // CHECK EXISTING ADMIN SESSION
+
+  async function checkSession() {
+
+    try {
+
+      const { data } = await db.auth.getSession();
+
+      if (!data.session) return;
+
+      const user = data.session.user;
+
+      const { data: admin, error } = await db
+        .from("admins")
+        .select("user_id")
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+      if (error) throw error;
+
+      if (admin) {
+        showSection("dashboardSection");
+        await loadTeams();
+      } else {
+        await db.auth.signOut();
+      }
+
+    } catch (error) {
+
+      console.error("Session check:", error);
+
+    }
+
+  }
+
+  checkSession();
 
 </script>
+
 </body>
 </html>
